@@ -16,9 +16,9 @@ import sys
 ENTRY = "entry.png"
 
 EXPECTED = {
-    "sha256": "7d869f9c4981899d597c74a87641cd99c9208fe0fac04d46b2c50ce3c346190e",
-    "md5": "c8c14e49bf04cf41ffffdf6087215434",
-    "bytes": 191413,
+    "sha256": "1db2edcecda0fea30c142f680d8411960e858fa0f4c2e3a2b89003a6e8ca2eb7",
+    "md5": "a47c06497b6cfadf2c39418265a7869a",
+    "bytes": 192591,
 }
 
 
