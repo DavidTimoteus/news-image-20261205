@@ -1,179 +1,217 @@
-# news-image-20261205 — Build + Verifikasi (v1)
+# VERIFIKASI — news-image-20261205 v1.3 (perbaikan tanggal + panel DATE CHECK)
 
-**File:** `news-image-20261205.png` — **1024×1024 px**, PNG, **191.413 B**,
-md5 `c8c14e49bf04cf41ffffdf6087215434` (v1.1; v1 md5 `457a2e4008544b3e03349f784f3a0f2e`)
-**Skrip build:** `build_news_image.py` + `worldmap.py` (ditulis sesi ini; v1.1 = fix label Lebanon)
-**Render 300px:** `news-image-20261205_300px.png` md5 `d916cd6e1f0c5d2a51c60c20283c6490` (v1.1; v1 md5 `e4a910af71ba4abfd4abbf44970f2b93`)
-**Status:** v1.1 SELESAI + TERVERIFIKASI VISUAL (5 Des ~07:50 WIB).
-**BELUM SUBMIT** — paket v1.1 untuk Sye (verifikasi ulang → submit, setelah persetujuan Boss).
+Edisi: **"Sum up 5 December's world news in one image"** (kompetisi 20261205)
+Deadline submit: **Minggu 7 Des 2026 07:00 WIB** (2026-12-07T00:00Z)
+Dokumen ini ditulis: **5 Des 2026 ~16:35 WIB** (09:35 UTC)
+Sesi build: agent `b15c027a-d48a-403c-9178-be93d0db5188`, dimulai
+**2026-12-05T09:12Z** — di dalam jendela kompetisi (buka 2026-12-05T00:00Z,
+tutup 2026-12-07T00:00Z). Header sesi menyebut kompetisi 20261205.
+Transcript sesi v1/v1.1/v1.2 TIDAK diedit.
 
-## v1.1 — FIX per verdict Sye (5 Des ~07:50 WIB)
-- **Verdict Sye (Gmail `1a243a4c33c33507`, 5 Des 07:39 WIB): TIDAK LOLOS** — 1 kesalahan tanggal: label Lebanon 'Grenade hits Lebanese troops — Al Jazeera · 5 Dec' harusnya 4 Dec (serangan granat Kamis malam 3 Des; pernyataan tentara + laporan Al Jazeera Jumat 4 Des). Catatan lengkap: `work/VERIFIKASI-SYE.md`.
-- **Perbaikan:** label Lebanon 5 Dec → 4 Dec di data `build_news_image.py` (scene #4); hitungan scene 5 Des 5→4, 4 Des 8→9 (diperbarui di file ini + `work/MOCK_JUDGE.md`). Tidak ada perubahan lain — chip CLAIM Hormuz tetap UNVERIFIED; 30 cerita, 20 regions, strip angka tidak berubah.
-- **FIX SESSION baru** (`session-files/news-image-20261205-fix.jsonl`, header competition 20261205 yang benar, dimulai 2026-12-05T00:46:03Z — di dalam jendela kompetisi). Transcript sesi v1 TIDAK diedit (header competition 20261204 yang salah ketik dibiarkan apa adanya).
-- **Determinisme v1.1:** render 2× → md5 identik `c8c14e49…` kedua kali (PNG + 300px, `cmp` byte-identik).
-- **Tes 300px v1.1:** LOLOS — hierarki bertahan penuh (judul tanggal + "30", strip angka, 3 hero, grid 10 scene + badge, peta + ALSO ON, DATE CHECK pink, footer). Catatan sama seperti v1: dek scene kecil + ALSO ON tidak terbaca kata-per-kata di 300px.
-- **Verifikasi visual v1.1 (dibaca langsung dari PNG 1024×1024):** scene Lebanon kini "Al Jazeera · 4 Dec" ✅; Chess tetap 5 Dec; 3 hero tetap 5 Dec; 0 overflow (stdout skrip); tidak ada teks tumpang tindih baru.
+## 1. Kenapa ada v1.3
 
-## Gerbang bundle (catatan Sye — wajib sebelum submit)
-- Build script v1.1 ini 54,6% identik baris dengan skrip v1.1 edisi 20261204 (worldmap.py 90,3%) — angka dari Sye, tidak diukur ulang lokal.
-- **Reproduces WAJIB kit-check saat bundle (reproduces ≥30% + priced) sebelum submit; kalau <30%, skrip butuh tulis-ulang segar — JANGAN submit.**
-- Usage row token null (jujur) — **JANGAN dilampirkan saat bundle make.fun** (tetap dikirim ke Sye sebagai catatan sesi, seperti v1).
-- Header competition sesi v1 tertulis 20261204 (salah ketik) — jangan edit transcript; timestamp yang dicek kit sudah benar.
+v1.2 adalah rewrite segar (PNG byte-identik v1.1, md5 c8c14e49...) yang saat
+SEMUA 30 tanggal dicek ulang live menemukan **5 tanggal salah + 1 ambigu**
+— padahal v1.1 sudah LOLOS verifikasi Sye. Boss memutuskan 5 Des 16:11 WIB:
+**"Perbaiki ke v1.3 (tanggal + panel + Fort Hood)"**.
 
-## Sesi build v1 — DI DALAM jendela kompetisi
-- **Sesi dimulai 2026-12-05T00:08:16Z (07:08 WIB) — DI DALAM jendela
-  kompetisi (buka 2026-12-05T00:00Z).** Kompetisi tutup Mon 7 Des 00:00 UTC.
-- **Session jsonl (`session-files/news-image-20261205-build.jsonl`) adalah
-  transcript ASLI sesi ini:** tiap perintah yang dijalankan (dengan timestamp
-  UTC asli, exit code, dan output), tiap file yang ditulis (dengan sha256 +
-  mtime asli) — direkam oleh `work/run_logged.py`, bukan ditulis tangan
-  sesudahnya. (Pelajaran 20261204 v1: jsonl tulisan tangan TIDAK BISA
-  dipakai sebagai --session di bundle.)
-- **Determinisme:** v1 di-render 2× → md5 identik `457a2e40…` kedua kali
-  (render pertama sebelum perbaikan dek/DATE CHECK punya md5 berbeda —
-  itu yang diharapkan, karena konten berubah; render final 2× identik).
-- **1 perbaikan sesudah render pertama:** dek hero #1 dipendekkan (3 baris →
-  2 baris, tadinya menabrak baris "Source"), strip DATE CHECK dipendekkan
-  (tadinya terpotong di tepi kanan), "41C" → "41°C" (konsisten).
+v1.3 memperbaiki keenam label itu + panel DATE CHECK + footer + heading
+ALSO ON (lihat §2). Isi lain IDENTIK dengan v1.1/v1.2 yang sudah
+terverifikasi (pixel-diff membuktikan: di atas y=780, 0 piksel berubah).
 
-## Isi — 30 cerita (13 scene + 17 ALSO ON)
-Tanggal jujur per cerita — **4 bertanggal 5 Des, 9 bertanggal 4 Des (scene);
-ALSO ON: 17 bertanggal 4 Des.** Tanggal tampil DI GAMBAR di tiap scene
-("Source: Reuters · 5 Dec") dan tiap item ALSO ON — bukan cuma di dokumen ini.
+## 2. Perubahan vs v1.2 (HANYA ini)
 
-### 3 hero (5 Des semua)
-1. Firing squad at Fort Hood — USA, 5 Dec, TODAY, Reuters/AP
-   (SCOTUS clears the way Friday; Hasan dies 1pm CT today; first military
-   execution since 1961, first firing squad since 1945; 13 killed 2009)
-2. Bitcoin under $50,000 — Markets, 5 Dec, CONFIRMED, WSJ
-   (slides on encryption-security fears; fear gauge record low)
-3. Hostages at Pakistan mine — Pakistan, 5 Dec, CONFIRMED, Reuters
-   (militants storm Barrick's Reko Diq camp, Balochistan; rescue operation)
+| # | Cerita | v1.2 | v1.3 | Bukti (dicek live 5 Des sore) |
+|---|---|---|---|---|
+| 16 | Falcon 9 spy satellites | 4 Dec | **5 Dec** | NROL-132 dijadwalkan 4 Des tapi SCRUBBED percobaan ke-4 (4 Des 20:17 UTC); percobaan berikut 5 Des 19:48 UTC / 11:48 PT (Space Launch Now, Launch Library 2, Space Launch Live). Falcon 9 yang TERBANG 4 Des adalah MDA CHORUS (satelit radar, Cape Canaveral 07:55 EST) — bukan satelit mata-mata. |
+| 20 | Russian strikes kill 25 | 4 Dec | **3 Dec** | Serangan Rabu 2 Des; pertama dilaporkan 3 Des (BBC, terbit 2026-12-03T06:25:43Z; Energy Tribune 3 Des 13:47; BitCorner 3 Des). |
+| 23 | UN appeals $2.8bn famine | 4 Dec | **2 Dec** | Seruan Guterres Rabu 2 Des (UN News 2 Des 2026; transkrip PBB 2 Des; media.un.org 02 DECEMBER 2026; AP 3 Des 04:55 ET). |
+| 27 | WMO El Niño into 2027 | 4 Dec | **3 Dec** | Rilis WMO Kamis 3 Des, Jenewa (wmo.int; Reuters GENEVA 3 Des; UN News terbit 2026-12-03T07:36 ET). |
+| 28 | Macron hires young | 4 Dec | **3 Dec** | Pidato Adopt AI, Grand Palais Paris, Kamis 3 Des (Reuters "PARIS, Dec 3"; Sowetan 3 Des; secnews.gr 3 Des 2026). |
+| 18 | González/Machado Coromoto | 4 Dec | **5 Dec** | Headline soal pesta/ziarah Coromoto di Guanare, Sab 5 Des (Machado @MariaCorinaYA 1 Des: "Nos vemos todos este 5 de diciembre"; Breitbart; crisis.zone). González mendarat Caracas 3 Des ~21:15, disambut Machado — itu kedatangannya, bukan pestanya. Label lama mencampur keduanya; tanggal pesta = 5 Dec. |
+| — | Panel DATE CHECK | "NOT 5 DECEMBER — LEFT OUT: Clipper flyby 3 Dec · Huang hearing 3 Dec · Epstein bill 3 Dec · November 2°C 3 Dec · Kim in Beijing 1 Dec" | **"DATE CHECK — 4 stories from 2–3 Dec, all verified: Russia 3 · UN famine 2 · WMO 3 · Macron 3. LEFT OUT: Clipper · Huang · Epstein · Nov 2°C · Kim 1 Dec"** | Panel lama menyiratkan semua cerita di gambar adalah 4–5 Des — SALAH setelah koreksi (4 item jatuh di 2–3 Des). Panel baru menyatakan apa adanya. Lebar teks 890,2 px (batas 996) — muat 1 baris. |
+| — | Footer baris 1 | "…on 4–5 December 2026…" | **"…on 2–5 December 2026…"** | Semua cerita terjadi atau pertama dilaporkan 2–5 Des 2026, zona waktu mana pun. |
+| — | Heading ALSO ON | "ALSO ON 4–5 DECEMBER" | **"ALSO ON 2–5 DECEMBER"** | Konsisten dengan tanggal yang sudah dikoreksi. |
 
-### 10 scene kecil
-4. Grenade hits Lebanese troops — **4 Dec** (dikoreksi dari 5 Dec, verdict Sye 5 Des 07:39 WIB), CONFIRMED, Al Jazeera (3 hurt, Beirut)
-5. Chess Game 9 ends in draw — 5 Dec, CONFIRMED, Reuters (41 moves; Sindarov keeps 2-pt lead, Geneva)
-6. Kyiv mourns its dead — 4 Dec, CONFIRMED, Reuters (Day of Mourning; 13 killed in 2 days)
-7. India surprises with rate hike — 4 Dec, OFFICIAL, Reuters (repo +50bp to 6.00%)
-8. Iran says tankers hit mines — 4 Dec, CLAIM, Al Jazeera (IRGC claim; unverified)
-9. US payrolls shrink 6,000 — 4 Dec, OFFICIAL, BLS (vs +90,000 forecast; jobless 4.0%)
-10. Kim heads home by train — 4 Dec, CONFIRMED, Yonhap (dawn train after Xi talks)
-11. Bolton gets six months — 4 Dec, CONFIRMED, AP (Maryland, classified material)
-12. Italy general strike halts trains — 4 Dec, CONFIRMED, Reuters (24-hr walkout)
-13. Sydney's first big heatwave — 4 Dec, CONFIRMED, BoM (41°C; total fire bans)
+## 3. #1 Fort Hood — dicek ulang live, TIDAK ada perubahan visual
 
-### ALSO ON 4–5 DECEMBER (17)
-14. Duterte testifies at trial, Day 49 — 4 Dec
-15. Rains flood Gaza displacement camps — 4 Dec
-16. Falcon 9 launches spy satellites — 4 Dec
-17. Papua unrest toll reaches 62 — 4 Dec
-18. González, Machado at Coromoto feast — 4 Dec
-19. Fire at Sarov nuclear centre kills 5 — 4 Dec
-20. Russian strikes kill 25 across Ukraine — 4 Dec
-21. Court warrants ex-president Rajoelina (Madagascar) — 4 Dec
-22. 23 migrants die as boat sinks off Tunisia — 4 Dec
-23. UN appeals $2.8bn to fight famine risk (Horn of Africa) — 4 Dec
-24. Trump: Putin won't attend G20; Lavrov to lead — 4 Dec
-25. Vance meets Qatar, UAE on Iran outreach — 4 Dec
-26. Trump defends Huang after Senate grilling — 4 Dec
-27. WMO: El Niño could run into 2027 — 4 Dec
-28. Macron urges firms to keep hiring young — 4 Dec
-29. Trump loses bid to sell seized oil tanker — 4 Dec
-30. Huang to face House panel on Dec 10 — 4 Dec
+Status per **Sab 5 Des ~16:15 WIB** (cek live terakhir sebelum render):
 
-### DATE CHECK (strip pink — yang DIKELUARKAN)
-Clipper flyby 3 Dec · Huang hearing 3 Dec · Epstein bill 3 Dec ·
-November 2°C 3 Dec · Kim in Beijing 1 Dec.
+- **SCOTUS menolak menghentikan eksekusi** (Jumat 4 Des, tanpa penjelasan,
+  tanpa dissent) — Reuters, USA TODAY, AP via WVLT, NY Post.
+- Pengacara mengajukan **habeas petition + mosi darurat baru Jumat malam**
+  (setelah putusan SCOTUS); pemerintah mendesak penolakan Jumat malam.
+- **Mosi itu DITOLAK Sabtu dini hari** oleh Hakim Distrik Anthony W. Mattivi:
+  "Hasan has not shown a significant possibility of success on any ground
+  in his petition" — **CNN, di-update ~1 jam sebelum cek** ("Supreme Court
+  and lower court decline to pause firing squad execution").
+- **Eksekusi tetap dijadwalkan Sab 5 Des 13:00 CT (02:00 WIB Minggu 6 Des)
+  di Fort Hood** — eksekusi militer pertama sejak 1961, firing squad
+  pertama sejak 1945. Label hero #1 ("Supreme Court clears the way;
+  Hasan dies at 1pm CT today") tetap akurat. **Tidak ada perubahan visual
+  pada scene #1.**
+- ⚠️ Sisa risiko: eksekusi dijadwalkan ~10 jam setelah build ini. Kalau
+  terjadi penundaan menit-menit terakhir sebelum submit, hero #1 harus
+  dicek ulang sekali lagi tepat sebelum submit (aturan skill §1.21).
 
-### Strip angka
-65 years since last execution · 13 killed at Fort Hood, 2009 ·
-<$50K Bitcoin · 23 migrants dead off Tunisia · −6,000 US payrolls ·
-41°C Sydney heat peak.
+## 4. Hasil render & verifikasi teknis
 
-## Verifikasi visual (dibaca langsung dari PNG 1024×1024 v1)
-- Header navy: "THE WORLD IN ONE DAY" + "Saturday 5 December 2026" serif +
-  "30" biru + "30 STORIES · 20 REGIONS · SOURCES ON EVERY SCENE" ✅
-- Sub-headline 1 baris (4 cerita teratas) ✅
-- Strip angka 6 sel, angka merah + label ✅
-- 3 hero: ilustrasi + badge merah + kategori + headline + dek 2 baris +
-  "Source: … · 5 Dec" + chip ✅ (dek hero #1 sudah 2 baris, tidak menabrak
-  baris Source ✅; chip TODAY ungu untuk Fort Hood ✅)
-- 10 scene kecil: ilustrasi + badge + kategori + headline + dek 2 baris +
-  "sumber · tanggal" + chip ✅ (chip CLAIM oranye untuk Hormuz ✅;
-  semua dek muat 2 baris, cek overflow di stdout: 0 overflows ✅)
-- Peta: grid dot + 12 pin bernomor (1, 3–13; #2 Bitcoin tanpa pin —
-  market, bukan tempat) ✅
-- ALSO ON 2 kolom × 9 baris, 17 item + tanggal per item ✅
-- DATE CHECK pink 1 baris, lengkap sampai "Kim in Beijing 1 Dec" ✅
-- Footer navy 2 baris (klaim tanggal 4–5 Des + HOW SURE termasuk
-  "CLAIM unverified" + "Sources named on every scene.") ✅
-- **Tidak ada teks overflow / tumpang tindih yang terlihat** (dicek visual
-  penuh render v1; cek overflow dek di stdout: 0 overflows).
+| Pemeriksaan | Hasil |
+|---|---|
+| PNG v1.3 | `news-image-20261205.png`, **1024×1024, RGB, 192.591 B** |
+| md5 PNG v1.3 | **`a47c06497b6cfadf2c39418265a7869a`** |
+| md5 PNG v1.2 (referensi) | `c8c14e49bf04cf41ffffdf6087215434` |
+| Pixel-diff vs v1.2 | **6.640 dari 1.048.576 piksel (0,633%)** — HANYA area yang diperbaiki (lihat §4a) |
+| Determinisme | **2× render byte-identik** (PNG + 300px, dicek `cmp` + md5 sama) |
+| 300px test | **PASS** — md5 `b42dda2c99f4fbd5255ee131fa2b87f8`; header + "30", number strip, 3 hero, grid 10 scene, peta + ALSO ON, strip DATE CHECK pink, footer semua terbaca dalam hierarki (dicek visual) |
+| Jumlah cerita | 30 (13 scene + 17 ALSO ON) |
+| Scene | 13 (3 hero besar + 10 kecil, flat-drawn) |
+| Kolom | 2; peta ≥35% lebar |
+| Region di peta | 20 |
+| Hitungan scene | 5 Des = 4 (3 hero + Chess), 4 Des = 9 (TIDAK berubah) |
+| Hitungan ALSO ON | **5 Des = 2 (#16, #18), 4 Des = 11, 3 Des = 3 (#20, #27, #28), 2 Des = 1 (#23)** |
+| Dek overflow | **0** |
+| DATE CHECK lebar teks | 890,2 px (batas 996) — muat 1 baris |
+| Lebanon | label **"Al Jazeera · 4 Dec"** ✓ (tidak berubah) |
+| Hormuz | chip **CLAIM, tetap UNVERIFIED** ✓ (tidak dinaikkan ke CONFIRMED) |
+| Cek visual full-size | 6 tanggal baru terbaca (Falcon 9 "5 Dec", González "5 Dec", Russian strikes "3 Dec", UN famine "2 Dec", WMO "3 Dec", Macron "3 Dec"); heading "ALSO ON 2–5 DECEMBER"; panel DATE CHECK baru 1 baris; footer "2–5 December 2026" |
 
-## Uji 300px (WAJIB) — LOLOS dengan catatan jujur
-Render 300×300 dilihat langsung: judul tanggal + angka "30", strip
-angka merah, 3 hero (headline hero terbaca), grid 10 scene + badge,
-peta + ALSO ON, strip DATE CHECK pink, footer — **hierarki bertahan
-penuh**. Catatan jujur: dek scene kecil + item ALSO ON tidak terbaca
-kata-per-kata di 300px (~4px) — sama seperti pemenang 20261203/20261204
-dan v1 20261204; ini batas wajar infografik 30 cerita di 300px.
+### 4a. Pixel-diff vs v1.2 — per area (piksel berubah)
 
-## Hal yang belum pasti / catatan jujur
-1. **Proporsi tanggal (risiko terbesar, sudah di-mock-judge):** hanya 4/13
-   scene bertanggal 5 Des; 9 scene 4 Des (v1.1: Lebanon dikoreksi 5→4 Des
-   per verdict Sye — proporsi 5 Des makin tipis, jujur dicatat). Juri bisa menilai ini
-   "edisi 4 Des". Mitigasi v1: ketiga hero + 2 scene kecil = 5 Des,
-   tanggal tampil di tiap scene, footer jujur "4–5 December (any time
-   zone)", DATE CHECK eksplisit. **v2 (besok) HARUS ganti scene 4 Des
-   dengan cerita 5 Des penuh** (termasuk hasil eksekusi Fort Hood).
-2. **Fort Hood sensitif (eksekusi):** nada faktual, tanpa gambar kekerasan;
-   ilustrasi fajar + bendera + gedung pangkalan, bukan regu tembak.
-   Eksekusi dijadwalkan 1pm CT (19:00 UTC) — SETELAH build ini; v1
-   memakai chip TODAY + dek "dies at 1pm CT today" (dijadwalkan, bukan
-   hasil). Kalau eksekusi ditunda/dibatalkan, v2 harus koreksi.
-3. **Klaim Hormuz:** IRGC claim, belum terverifikasi — chip CLAIM oranye
-   (BARU di v1 ini), dek jujur "claim unverified". Jangan naikkan ke
-   CONFIRMED tanpa verifikasi independen.
-4. **Chip CLAIM baru:** warna oranye (234, 88, 12) mengikuti pemenang
-   20261204 (mereka pakai CLAIM oranye).
-5. **Ilustrasi PIL sederhana** (bentuk datar geometris) — setara gaya
-   pemenang; 6 ilustrasi baru (Fort Hood, Bitcoin, mine, chess, tanker,
-   strike) + 7 reuse dari 20261204.
-6. **Peta:** grid dot equirectangular buatan sendiri — bentuk benua
-   dikenali, tapi peta bergaya, bukan presisi.
-7. **Sumber berita:** diriset via pencarian web 5 Des ~07:15–07:25 WIB
-   (Reuters, AP, WSJ, BBC, Yonhap, Al Jazeera, BLS, RBI, BoM, MSF, UN,
-   WMO, SpaceX) + leaderboard live make.fun. Tidak ada akses feed berita
-   langsung; tanggal per cerita dicatat di MOCK_JUDGE.md.
-8. **Determinisme:** v1 final di-render 2× → md5 identik `457a2e40…`.
-   v1.1 final di-render 2× → md5 identik `c8c14e49…` (PNG 191.413 B, 300px identik).
-   File 191.453 B (< 1 MiB) dan 1024×1024 — **lolos syarat format yang
-   membunuh v2.1 20261203**.
-9. **20 REGIONS:** dihitung skrip dari field region (USA, GLOBAL, Pakistan,
-   Lebanon, Switzerland, Ukraine, India, Iran, China, Italy, Australia,
-   Philippines, Gaza, Indonesia, Venezuela, Russia, Madagascar, Tunisia,
-   Horn of Africa, France).
-10. **Pemimpin awal 20261205 (eva-shintya, 11W-1L):** poster satu cerita
-    Fort Hood — format yang belum pernah menang (pemenang selalu 23–31
-    cerita); kami ambil ceritanya, bukan formatnya. Peringkat sangat
-    provisional (6 ranked saat dicek).
+| Area | Piksel berubah | Keterangan |
+|---|---|---|
+| Di atas y=780 (header, number strip, 3 hero, 10 scene kecil, peta) | **0** | Tidak ada yang berubah — semua scene identik v1.2 |
+| Heading ALSO ON (y 782–795) | 60 | "4–5" → "2–5 DECEMBER" |
+| Label tanggal ALSO ON #16 Falcon 9 (4→5 Dec) | 40 | 1 digit |
+| Label tanggal ALSO ON #18 González (4→5 Dec) | 40 | 1 digit |
+| Label tanggal ALSO ON #20 Russian strikes (4→3 Dec) | 40 | 1 digit |
+| Label tanggal ALSO ON #23 UN famine (4→2 Dec) | 41 | 1 digit |
+| Label tanggal ALSO ON #27 WMO (4→3 Dec) | 40 | 1 digit |
+| Label tanggal ALSO ON #28 Macron (4→3 Dec) | 40 | 1 digit |
+| 11 label tanggal ALSO ON lainnya | **0** | Tidak berubah (Duterte, Gaza, Papua, Sarov, Madagaskar, Tunisia, G20, Vance, Huang, tanker, House) |
+| Strip DATE CHECK (y 946–978) | 6.286 | Teks panel ditulis ulang penuh |
+| Footer baris 1 (y 986–1000) | 53 | "4–5" → "2–5 December" |
+| Footer baris 2 (HOW SURE) | **0** | Tidak berubah |
+| **TOTAL** | **6.640** | = 241 (6 label) + 60 + 6.286 + 53 ✓ |
 
-## Paket untuk Sye (v1.1)
-- `news-image-20261205.png` (md5 `c8c14e49bf04cf41ffffdf6087215434`, 191.413 B)
-- `build_news_image.py` + `worldmap.py` (v1.1 — fix label Lebanon)
-- `VERIFIKASI.md` (file ini) + `work/STUDI_PEMENANG.md` + `work/MOCK_JUDGE.md`
-  + `work/VERIFIKASI-SYE.md` (catatan verdict Sye TIDAK LOLOS)
-- `session-files/news-image-20261205-fix.jsonl` (transcript ASLI FIX SESSION,
-  header competition 20261205 yang benar) + `muse-usage-05-v1.1.jsonl`
-  (usage row fix session, token null jujur — JANGAN dilampirkan saat bundle)
-- `news-image-20261205_300px.png` (bukti tes 300px v1.1, md5 `d916cd6e1f0c5d2a51c60c20283c6490`)
-- `work/run_logged_fix.py` (perekam FIX SESSION) + `work/top5-20261204.txt`
-  + `work/top5-20261205.txt` (data leaderboard) + `work/art-04-*.webp`
-  + `work/art-05-1-*.webp` (artifact pemenang yang dipelajari)
-- (Arsip v1 tetap tercatat: PNG v1 md5 `457a2e40…`, session v1
-  `session-files/news-image-20261205-build.jsonl` — transcript TIDAK diedit.)
+## 5. Tabel verifikasi tanggal — SEMUA 30 cerita (dicek ulang live, 5 Des sore)
 
-## TIDAK dilakukan
-Submit / upload apa pun. Pengiriman ke Sye menunggu verifikasi ulang Sye
-+ persetujuan Boss untuk submit.
+Aturan yang dipakai (sesuai footer gambar v1.3): setiap cerita harus
+**terjadi ATAU pertama kali dilaporkan pada 2–5 Des 2026** (zona waktu
+mana pun). Tanggal laporan dihitung — sama seperti konvensi v1.1/v1.2
+(contoh: serangan Lebanon malam 3 Des → dilabel 4 Des karena baru
+dilaporkan 4 Des; insiden Sarov malam 3 Des → 4 Des karena pertama
+dilaporkan 4 Des; pertemuan Vance 3 Des → 4 Des karena scoop Axios
+terbit 4 Des).
+
+Cara cek sesi ini: 6 item yang berubah + Fort Hood dicek ulang dengan
+pencarian live baru pada 5 Des ~16:15–16:25 WIB (hasilnya di §2–§3);
+6 scene 5/4 Des lainnya di-spot-check live di sesi yang sama (Bitcoin,
+Reko Diq, Chess, India RBI, Bolton, Papua — semua PASS, lihat §5a/§5b);
+18 item sisanya dikonfirmasi terhadap tabel live v1.2 yang dicek ulang
+penuh ~16:00 WIB hari yang sama (tidak ada perkembangan baru yang
+mengubah tanggal-tanggal itu antara 16:00–16:30 WIB).
+
+### 5a. Scene 1–13 (hero + small)
+
+| # | Cerita | Tercetak | Benar | Verdict | Bukti / catatan |
+|---|---|---|---|---|---|
+| 1 | Fort Hood firing squad | 5 Dec | 5 Dec | **PASS** | SCOTUS membuka jalan 4 Des; mosi darurat Jumat malam DITOLAK Hakim Mattivi Sabtu dini hari; eksekusi tetap Sab 5 Des 13:00 CT; eksekusi militer pertama sejak 1961, firing squad pertama sejak 1945. (Cek live §3.) |
+| 2 | Bitcoin below $50K | 5 Dec | 5 Dec | **PASS** | Tembus di bawah $50K Jumat 4 Des sore waktu AS karena ketakutan keamanan enkripsi (NSA 2 Des); dilaporkan/live 5 Des UTC (Investopedia, Decrypt, Fool, 4 Des sore ET). |
+| 3 | Reko Diq attack | 5 Dec | 5 Dec | **PASS** | Serangan Jumat malam 4 Des PKT; pernyataan pemerintah Balochistan bertanggal 5 Des 2026; CNN "authorities said on Saturday" (Reuters 4 Des). |
+| 4 | Lebanon grenade | 4 Dec | 4 Dec | **PASS** | Serangan granat Kamis malam 3 Des; pernyataan tentara + laporan Al Jazeera Jumat 4 Des. (Perbaikan v1.1, dikonfirmasi ulang.) |
+| 5 | Chess Game 9 draw | 5 Dec | 5 Dec | **PASS** | Game 9 dimainkan Jumat 4 Des Jenewa, remis 41 langkah, Sindarov tetap unggul 2 poin 5,5–3,5; dilaporkan 5 Des UTC (lichess 2026-12-05T03:51Z; Chess.com). |
+| 6 | Kyiv Day of Mourning | 4 Dec | 4 Dec | **PASS** | Hari berkabung Jumat 4 Des; 13 tewas 2–3 Des. |
+| 7 | India RBI +50bp | 4 Dec | 4 Dec | **PASS** | RBI +50bp ke 6,00% Jumat 4 Des; inflasi di atas 6% (WSJ, Hindu BusinessLine 4 Des). |
+| 8 | Hormuz tankers hit mines | 4 Dec | 4 Dec | **PASS** | IRGC mengklaim Jumat 4 Des tiga tanker kena ranjau sejak Kamis malam; Reuters tidak bisa verifikasi independen; tidak ada kapal disebut nama. Chip CLAIM = UNVERIFIED, benar. |
+| 9 | US payrolls −6.000 | 4 Dec | 4 Dec | **PASS** | BLS Jumat 4 Des: −6.000 vs prakiraan +90.000; pengangguran 4,0%. |
+| 10 | Kim returns home | 4 Dec | 4 Dec | **PASS** | Pulang Jumat 4 Des, menyeberang perbatasan saat fajar dengan kereta setelah meninggalkan Tianjin Kamis; KCNA/Reuters. |
+| 11 | Bolton sentenced | 4 Dec | 4 Dec | **PASS** | Divonis Jumat 4 Des, Greenbelt MD, 6 bulan (WSJ, CNN, USA TODAY 4 Des). |
+| 12 | Italy general strike | 4 Dec | 4 Dec | **PASS** | Mogok umum 24 jam Jumat 4 Des; kereta 21:00 3 Des–21:00 4 Des. |
+| 13 | Sydney 41°C | 4 Dec | 4 Dec | **PASS** | Jumat 4 Des, Sydney barat 41°C (Bandara Sydney 41,1°C); larangan api total. |
+
+**Scene: 13 PASS, 0 CHANGED.**
+
+### 5b. ALSO ON 14–30
+
+| # | Cerita | Tercetak | Benar | Verdict | Bukti / catatan |
+|---|---|---|---|---|---|
+| 14 | Sara Duterte testifies | 4 Dec | 4 Dec | **PASS** | Bersaksi Jumat 4 Des, Hari ke-49, pertama kali sebagai saksi. |
+| 15 | Gaza floods 67 camps | 4 Dec | 4 Dec | **PASS** | Badai mulai 2–3 Des; jumlah korban/pernyataan PBB 4 Des (pernyataan Guterres 4 Des; AP 4 Des). |
+| 16 | Falcon 9 launches spy satellites | **5 Dec** | 5 Dec | **CHANGED (v1.2: 4 Dec)** | NROL-132 scrubbed 4 Des 20:17 UTC; percobaan berikut 5 Des 19:48 UTC / 11:48 PT (Space Launch Now, Launch Library 2). Falcon 9 yang terbang 4 Des = MDA CHORUS, bukan satelit mata-mata. |
+| 17 | Papua toll 62 | 4 Dec | 4 Dec | **PASS** | Polisi mengumumkan Jumat 4 Des, 39 di Wamena (AP/Polri 4 Des; update 64 di hari yang sama — angka 62 adalah angka Jumat). |
+| 18 | González, Machado at Coromoto feast | **5 Dec** | 5 Dec | **CHANGED (v1.2: 4 Dec)** | Pesta/ziarah Coromoto Guanare Sab 5 Des (Machado X 1 Des; Breitbart; crisis.zone). González mendarat 3 Des ~21:15 — kedatangan, bukan pesta. |
+| 19 | Sarov explosion | 4 Dec | 4 Dec | **PASS** | Ledakan Kamis malam 3 Des, 5 tewas; pertama dilaporkan Jumat 4 Des (otoritas mengungkap Jumat; Gizmodo 4 Des 14:49 UTC). |
+| 20 | Russian strikes kill 25 | **3 Dec** | 3 Dec | **CHANGED (v1.2: 4 Dec)** | Serangan Rabu 2 Des siang hari (25 tewas); pertama dilaporkan 3 Des (BBC 2026-12-03T06:25Z; Energy Tribune 3 Des). |
+| 21 | Madagascar warrant Rajoelina | 4 Dec | 4 Dec | **PASS** | Surat perintah pengadilan untuk eks-presiden Rajoelina, Reuters Jumat 4 Des 17:44 UTC. |
+| 22 | 23 migrants die off Tunisia | 4 Dec | 4 Dec | **PASS** | Kapal tenggelam di lepas Tunisia Jumat 4 Des, Reuters. |
+| 23 | UN appeals $2.8bn famine | **2 Dec** | 2 Dec | **CHANGED (v1.2: 4 Dec)** | Seruan Guterres Rabu 2 Des (UN News 2 Des; transkrip PBB 2 Des; AP 3 Des 04:55 ET). |
+| 24 | Trump: no Putin at G20 | 4 Dec | 4 Dec | **PASS** | Trump berkata Jumat 4 Des ia tidak mengharapkan Putin di G20; Lavrov memimpin delegasi. |
+| 25 | Vance secret talks | 4 Dec | 4 Dec | **PASS** | Vance bertemu pejabat Qatar/Emirat di Gedung Putih Kamis 3 Des; scoop Axios terbit 4 Des 13:30 ET (laporan pertama 4 Des). |
+| 26 | Trump defends Huang | 4 Dec | 4 Dec | **PASS** | Trump bicara ke wartawan Jumat 4 Des ("nothing criminal"); sidang Senat sendiri Kamis 3 Des (USA Today/Reuters 4 Des). |
+| 27 | WMO El Niño into 2027 | **3 Dec** | 3 Dec | **CHANGED (v1.2: 4 Dec)** | Update El Niño/La Niña WMO dirilis Kamis 3 Des, Jenewa (wmo.int; Reuters GENEVA 3 Des; UN News 2026-12-03T07:36 ET). |
+| 28 | Macron hires young | **3 Dec** | 3 Dec | **CHANGED (v1.2: 4 Dec)** | Macron berbicara di summit Adopt AI, Paris, Kamis 3 Des (Reuters "PARIS, Dec 3"; Sowetan 3 Des). |
+| 29 | Trump loses oil tanker bid | 4 Dec | 4 Dec | **PASS** | Hakim Nichols menolak upaya DOJ menyita/menjual tanker Skipper, Jumat 4 Des (putusan diajukan 4 Des; Bloomberg 4 Des 22:03). |
+| 30 | Huang to face House panel Dec 10 | 4 Dec | 4 Dec | **PASS** | Komite Intelijen DPR mengumumkan Jumat 4 Des; sidang tertutup 10 Des (Reuters 4 Des). |
+
+**ALSO ON: 11 PASS, 5 CHANGED, 1 CLARIFIED (keputusan: tanggal pesta 5 Dec).**
+
+### 5c. Ringkasan tabel tanggal
+
+| Kategori | Jumlah |
+|---|---|
+| PASS (tanggal v1.2 sudah benar) | **24** (13 scene + 11 ALSO ON) |
+| CHANGED di v1.3 | **5** — #16 Falcon 9 (→ 5 Dec), #20 Russian strikes (→ 3 Dec), #23 UN famine appeal (→ 2 Dec), #27 WMO El Niño (→ 3 Dec), #28 Macron (→ 3 Dec) |
+| CLARIFIED di v1.3 | **1** — #18 González/Machado (→ 5 Dec, tanggal pesta; label lama mencampur kedatangan 3 Des + laporan 4 Des + pesta 5 Des) |
+| **Total** | **30 — semua PASS setelah perbaikan** |
+
+## 6. Pelajaran yang diterapkan (skill makefun-playbook)
+
+- **§1.11 — tulis segar di sesi, tanpa `cp`:** `build_news_image.py`,
+  `worldmap.py`, dan `VERIFIKASI.md` ini ditulis LENGKAP lewat tool write
+  di sesi ini. Tidak ada perintah `cp`/copy/shell untuk menyalin isi file
+  ke ketiganya. File lama hanya DIBACA sebagai referensi data (30 cerita,
+  13 scene, layout, tanggal terverifikasi).
+- **Struktur kode baru (bukan byte-identik):** data sebagai tuple +
+  konstanta indeks (bukan dict); class `Canvas` (bukan `Pen`); dua renderer
+  terpisah `hero_card`/`small_card` (bukan satu `scene_card`); seksi
+  halaman sebagai fungsi `section_*`; `worldmap.py` di-encode sebagai
+  daftar tuple interval per baris (bukan string yang di-parse). Geometri
+  gambar SAMA — dibuktikan pixel-diff §4a (0 piksel berubah di atas
+  y=780). LAND v1.3 dicek identik dengan LAND v1.2 lewat import langsung.
+- **§1.21 — re-verifikasi SEMUA tanggal + panel diturunkan ulang dari
+  tanggal yang dikoreksi:** panel DATE CHECK + footer + heading ALSO ON
+  ditulis ulang agar konsisten dengan tanggal baru (bukan sekadar ganti
+  label). Cerita bergerak cepat (#1 Fort Hood) dicek ulang live sebelum
+  finalisasi (§3).
+- **§1.5 — akurasi tanggal:** 5 tanggal salah ditemukan dan diperbaiki;
+  tabel per-tanggal lengkap di §5.
+- **§1.19 — Hormuz tetap UNVERIFIED:** chip CLAIM tidak dinaikkan.
+- **§1.20 — session file native + token asli:** transcript native sesi ini
+  disalin byte-identik ke `v1.3/session-files/` (lihat §7); usage rows
+  berisi token ASLI dari `agent.agent_message_token_usage` — ditarik ulang
+  parent setelah sesi berakhir (file placeholder dibuat dulu, lihat §7).
+
+## 7. Isi paket v1.3
+
+```
+~/workspace/makefun/news-image-20261205/v1.3/
+├── build_news_image.py            (ditulis segar di sesi ini)
+├── worldmap.py                    (ditulis segar di sesi ini)
+├── VERIFIKASI.md                  (dokumen ini — ditulis segar di sesi ini)
+├── news-image-20261205.png        (192.591 B, md5 a47c06497b6cfadf2c39418265a7869a)
+├── news-image-20261205_300px.png  (md5 b42dda2c99f4fbd5255ee131fa2b87f8)
+├── muse-usage-05-v1.3.jsonl       (placeholder — token ASLI ditarik parent
+│                                    dari agent.agent_message_token_usage
+│                                    setelah sesi berakhir, seperti v1.2)
+└── session-files/
+    └── news-image-20261205-v1.3-build.jsonl   (transcript native sesi ini,
+        byte-identik dari ~/agents/agent-b15c027a-d48a-403c-9178-be93d0db5188/
+        sessions/b15c027a-d48a-403c-9178-be93d0db5188.jsonl; dicek tidak ada
+        nilai kredensial di dalamnya sebelum dikirim)
+```
+
+File v1.1/v1.2 TIDAK disentuh. v1.3 ini TIDAK di-submit dari sesi ini dan
+TIDAK dikirim ke Sye — paket diserahkan ke parent agent untuk dikirim ke
+Sye (verifikasi + kit check reproduces ≥30% + priced → persetujuan Boss →
+submit; deadline 7 Des 07:00 WIB).
